@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>PDF Page Picker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="eyebrow">PRIVATE · IN-BROWSER</div>
+      <h1>PDF Page Picker</h1>
+      <p>Choose the pages you need, then export them as a new PDF.</p>
+    </header>
+
+    <section class="panel controls">
+      <label class="upload" for="pdfFile"><span class="upload-icon">＋</span>
+        <span><strong>Choose a PDF</strong><small>PDF stays on this device; it is not uploaded.</small></span>
+      </label>
+      <input id="pdfFile" type="file" accept="application/pdf,.pdf">
+      <div id="fileInfo" class="file-info" hidden></div>
+      <div class="selection-tools" id="tools" hidden>
+        <div class="range-row">
+          <label for="pageRange">Page range</label>
+          <input id="pageRange" type="text" placeholder="e.g. 1-3, 5, 8-10">
+          <button id="applyRange" class="secondary">Select range</button>
+        </div>
+        <div class="actions">
+          <button id="selectAll" class="secondary">Select all</button>
+          <button id="selectNone" class="secondary">Select none</button>
+          <span id="selectedCount" aria-live="polite">0 selected</span>
+          <button id="exportBtn" class="primary" disabled>Export selected PDF</button>
+        </div>
+        <p class="hint">Tap a page tile to toggle it. Page numbers refer to the original PDF.</p>
+      </div>
+    </section>
+
+    <div id="status" role="status" class="status"></div>
+    <section id="pages" class="pages" aria-label="PDF pages"></section>
+    <footer>Works in modern browsers, including iPhone Safari. No account or backend required.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
